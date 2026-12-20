@@ -1,0 +1,86 @@
+{
+  "extName": {
+    "message": "Mini Translate",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "Lightweight bilingual webpage & selection translator powered by your own LLM endpoint (OpenAI / Anthropic compatible).",
+    "description": "Extension short description (<= 132 chars)"
+  },
+  "cmdToggle": {
+    "message": "Translate / restore current page",
+    "description": "Keyboard shortcut description"
+  },
+  "menuTranslateSelection": {
+    "message": "Translate selection (Mini Translate)",
+    "description": "Context menu item title"
+  },
+  "fabTranslate": {
+    "message": "Translate page",
+    "description": "FAB tooltip when idle"
+  },
+  "fabRestore": {
+    "message": "Restore original",
+    "description": "FAB tooltip when translated"
+  },
+  "fabTranslating": {
+    "message": "Translating…",
+    "description": "FAB tooltip when translating"
+  },
+  "fabExpand": {
+    "message": "Expand",
+    "description": "FAB tooltip when collapsed"
+  },
+  "fabSettings": {
+    "message": "Open settings",
+    "description": "FAB gear button tooltip"
+  },
+  "fabCollapse": {
+    "message": "Collapse to edge",
+    "description": "FAB collapse button tooltip"
+  },
+  "toastNoKey": {
+    "message": "Please set your API Key in settings first",
+    "description": "Toast when API key is missing"
+  },
+  "toastNoText": {
+    "message": "No translatable text found",
+    "description": "Toast when no text blocks found"
+  },
+  "toastFailed": {
+    "message": "Translation failed: ",
+    "description": "Prefix for fatal translation error toast"
+  },
+  "toastPartial": {
+    "message": "Some content failed to translate: ",
+    "description": "Prefix for partial translation error toast"
+  },
+  "toastReloaded": {
+    "message": "Extension updated — please refresh this page",
+    "description": "Toast when extension context is invalidated"
+  },
+  "toastConfigFailed": {
+    "message": "Failed to load configuration",
+    "description": "Toast when config cannot be read"
+  },
+  "bubbleTitle": {
+    "message": "Mini Translate",
+    "description": "Selection bubble header title"
+  },
+  "bubbleCopy": {
+    "message": "Copy",
+    "description": "Copy translation button"
+  },
+  "bubbleCopied": {
+    "message": "Copied",
+    "description": "Copy button feedback"
+  },
+  "bubbleLoading": {
+    "message": "Translating…",
+    "description": "Selection bubble loading text"
+  },
+  "bubbleClose": {
+    "message": "Close",
+    "description": "Close button aria label"
+  }
+}

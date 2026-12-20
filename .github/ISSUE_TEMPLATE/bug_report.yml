@@ -1,0 +1,33 @@
+name: 功能问题 / Bug report
+description: 扩展报错、无法翻译、悬浮球或设置页异常等
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "请勿粘贴 API Key；你填写的页面内容会公开显示。"
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际结果
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 扩展版本
+      placeholder: "1.1.0"
+  - type: input
+    id: browser
+    attributes:
+      label: 浏览器与版本
+      placeholder: 例如 Chrome 131 / macOS

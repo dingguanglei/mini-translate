@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Designing Calm Browser Extensions</title>
+<link rel="icon" href="data:,">
+<style>
+  body {
+    margin: 0;
+    background: #ffffff;
+    color: #1d1d1f;
+    font: 16px/1.65 -apple-system, "SF Pro Text", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+  }
+  article {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 40px 28px 64px;
+  }
+  h1 {
+    font-size: 30px;
+    line-height: 1.25;
+    margin: 0 0 18px;
+    letter-spacing: -0.02em;
+  }
+  h2 {
+    font-size: 20px;
+    line-height: 1.35;
+    margin: 28px 0 10px;
+  }
+  p { margin: 0 0 14px; }
+  ul { margin: 0 0 16px; padding-left: 22px; }
+  li { margin: 0 0 8px; }
+</style>
+</head>
+<body>
+<article>
+  <h1>Designing Calm Browser Extensions</h1>
+  <p>Good browser extensions feel invisible until the moment you need them. Instead of injecting heavy scripts into every frame, they stay lightweight and let the webpage remain fast and readable.</p>
+  <p>Modern reading workflows often span multiple languages. A bilingual layout keeps the original phrasing alongside its translation so readers can verify technical nuances without switching tabs.</p>
+
+  <h2>Performance Starts With Restraint</h2>
+  <p>Every extra stylesheet or background listener competes for memory across dozens of open tabs. Loading translation logic strictly on demand avoids unnecessary overhead on pages you never translate.</p>
+  <ul>
+    <li>Keep always-on content scripts tiny and isolated inside Shadow DOM.</li>
+    <li>Translate paragraphs near the viewport first and continue naturally as you scroll.</li>
+    <li>Cancel in-flight network requests automatically whenever a page closes or restores.</li>
+  </ul>
+
+  <h2>Privacy You Can Verify</h2>
+  <p>Readers should always know where their text goes. By letting users bring their own API endpoint and keeping keys in trusted extension storage, the extension requires no developer backend or tracking scripts.</p>
+  <p>Smart filtering skips code blocks, email addresses, URLs, and tiny chart labels so the final page stays clean and faithful to the author's layout.</p>
+  <p>Clear boundaries make small tools dependable. When an extension does one job well, it earns a permanent place in your toolbar.</p>
+</article>
+</body>
+</html>

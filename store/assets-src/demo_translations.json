@@ -1,0 +1,15 @@
+{
+  "Designing Calm Browser Extensions": "设计克制而宁静的浏览器扩展",
+  "Good browser extensions feel invisible until the moment you need them. Instead of injecting heavy scripts into every frame, they stay lightweight and let the webpage remain fast and readable.": "优秀的浏览器扩展在你真正需要它之前几乎毫无存在感。它们不会往每个框架里注入笨重的脚本，而是保持轻量，让网页始终流畅易读。",
+  "Modern reading workflows often span multiple languages. A bilingual layout keeps the original phrasing alongside its translation so readers can verify technical nuances without switching tabs.": "现代阅读往往跨越多种语言。双语对照排版将原文与译文并排呈现，让读者无需切换标签页即可核对技术细节与表达差异。",
+  "Performance Starts With Restraint": "性能始于克制",
+  "Every extra stylesheet or background listener competes for memory across dozens of open tabs. Loading translation logic strictly on demand avoids unnecessary overhead on pages you never translate.": "每一份多余的样式表或后台监听器，都会在几十个打开的标签页中争夺内存。严格按需加载翻译逻辑，可以避免在无需翻译的页面上产生额外开销。",
+  "Keep always-on content scripts tiny and isolated inside Shadow DOM.": "让常驻的内容脚本足够精简，并隔离在 Shadow DOM 中。",
+  "Translate paragraphs near the viewport first and continue naturally as you scroll.": "优先翻译可视区域附近的段落，随滚动自然继续。",
+  "Cancel in-flight network requests automatically whenever a page closes or restores.": "在页面关闭或点击还原时自动中止进行中的网络请求。",
+  "Privacy You Can Verify": "可验证的隐私保护",
+  "Readers should always know where their text goes. By letting users bring their own API endpoint and keeping keys in trusted extension storage, the extension requires no developer backend or tracking scripts.": "读者应当始终清楚自己的文本被发往何处。通过让用户自行配置 API 端点并将密钥保存在受信任的扩展存储中，扩展无需任何开发者后端或统计脚本。",
+  "Smart filtering skips code blocks, email addresses, URLs, and tiny chart labels so the final page stays clean and faithful to the author's layout.": "智能过滤会跳过代码块、邮箱地址、URL 以及极小的图表标签，确保最终页面整洁并忠实于原作者的排版。",
+  "Clear boundaries make small tools dependable. When an extension does one job well, it earns a permanent place in your toolbar.": "清晰的边界让小工具更值得信赖。当一个扩展把一件事做好时，它便值得常驻在你的工具栏里。",
+  "Good browser extensions feel invisible until the moment you need them.": "优秀的浏览器扩展在你真正需要它之前几乎毫无存在感。"
+}

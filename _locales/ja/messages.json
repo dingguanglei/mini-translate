@@ -1,0 +1,86 @@
+{
+  "extName": {
+    "message": "ミニバイリンガル翻訳",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "独自の LLM エンドポイント（OpenAI / Anthropic 互換）を使う軽量・オンデマンドのバイリンガル翻訳と選択翻訳。",
+    "description": "Extension short description (<= 132 chars)"
+  },
+  "cmdToggle": {
+    "message": "現在のページを翻訳 / 原文に戻す",
+    "description": "Keyboard shortcut description"
+  },
+  "menuTranslateSelection": {
+    "message": "選択テキストを翻訳（ミニバイリンガル翻訳）",
+    "description": "Context menu item title"
+  },
+  "fabTranslate": {
+    "message": "このページを翻訳",
+    "description": "FAB tooltip when idle"
+  },
+  "fabRestore": {
+    "message": "原文に戻す",
+    "description": "FAB tooltip when translated"
+  },
+  "fabTranslating": {
+    "message": "翻訳中…",
+    "description": "FAB tooltip when translating"
+  },
+  "fabExpand": {
+    "message": "展開",
+    "description": "FAB tooltip when collapsed"
+  },
+  "fabSettings": {
+    "message": "設定を開く",
+    "description": "FAB gear button tooltip"
+  },
+  "fabCollapse": {
+    "message": "端に折りたたむ",
+    "description": "FAB collapse button tooltip"
+  },
+  "toastNoKey": {
+    "message": "先に設定で API Key を入力してください",
+    "description": "Toast when API key is missing"
+  },
+  "toastNoText": {
+    "message": "翻訳できるテキストが見つかりません",
+    "description": "Toast when no text blocks found"
+  },
+  "toastFailed": {
+    "message": "翻訳失敗：",
+    "description": "Prefix for fatal translation error toast"
+  },
+  "toastPartial": {
+    "message": "一部の翻訳に失敗：",
+    "description": "Prefix for partial translation error toast"
+  },
+  "toastReloaded": {
+    "message": "拡張機能が更新されました。ページを再読み込みしてください",
+    "description": "Toast when extension context is invalidated"
+  },
+  "toastConfigFailed": {
+    "message": "設定の読み込みに失敗しました",
+    "description": "Toast when config cannot be read"
+  },
+  "bubbleTitle": {
+    "message": "ミニ翻訳",
+    "description": "Selection bubble header title"
+  },
+  "bubbleCopy": {
+    "message": "コピー",
+    "description": "Copy translation button"
+  },
+  "bubbleCopied": {
+    "message": "コピー済",
+    "description": "Copy button feedback"
+  },
+  "bubbleLoading": {
+    "message": "翻訳中…",
+    "description": "Selection bubble loading text"
+  },
+  "bubbleClose": {
+    "message": "閉じる",
+    "description": "Close button aria label"
+  }
+}

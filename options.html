@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>极简双语翻译 - 设置</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f5f5f7;
+    --card: #ffffff;
+    --fg: #1d1d1f;
+    --fg2: #6e6e73;
+    --border: rgba(0, 0, 0, 0.1);
+    --field: #ffffff;
+    --btn: #ffffff;
+    --accent: #0a84ff;
+    --accent-hover: #0070e0;
+    --ok: #248a3d;
+    --err: #d93025;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1e;
+      --card: #2c2c2e;
+      --fg: #f5f5f7;
+      --fg2: #a1a1a6;
+      --border: rgba(255, 255, 255, 0.12);
+      --field: #1c1c1e;
+      --btn: #3a3a3c;
+      --ok: #30d158;
+      --err: #ff6961;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--fg); }
+  body {
+    font: 13px/1.5 -apple-system, "SF Pro Text", "PingFang SC", "Microsoft YaHei", sans-serif;
+    padding: 20px 16px 72px;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  h1 { font-size: 20px; font-weight: 700; margin: 0; }
+  .sub { color: var(--fg2); font-size: 12px; margin-top: 2px; }
+  select.lang {
+    width: auto;
+    flex: none;
+    padding: 5px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--fg);
+    font: inherit;
+    font-size: 12px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px 6px;
+    margin-bottom: 12px;
+  }
+  .card h2 { font-size: 13px; font-weight: 600; margin: 0 0 12px; color: var(--fg); }
+  .row {
+    display: grid;
+    grid-template-columns: 128px 1fr;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .row.check {
+    grid-template-columns: 1fr;
+    margin-bottom: 10px;
+  }
+  .check label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 400;
+    cursor: pointer;
+  }
+  .check input[type="checkbox"] {
+    width: 15px;
+    height: 15px;
+    margin: 0;
+    accent-color: var(--accent);
+  }
+  label { color: var(--fg); font-size: 13px; font-weight: 500; }
+  input[type="text"], input[type="password"], input[type="number"], select:not(.lang), textarea {
+    width: 100%;
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font: inherit;
+    background: var(--field);
+    color: var(--fg);
+    outline: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(10, 132, 255, 0.18);
+  }
+  textarea { min-height: 64px; resize: vertical; }
+  textarea#systemPrompt { min-height: 128px; }
+  .inline-group { display: flex; gap: 6px; align-items: center; }
+  .inline-group input { flex: 1; }
+  .inline-group button { flex: none; padding: 6px 10px; font-size: 12px; white-space: nowrap; }
+  .prompt-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .hint { font-size: 11px; color: var(--fg2); margin: -5px 0 10px; padding-left: 138px; }
+  .hint:empty { display: none; }
+  details.card { padding: 12px 16px; }
+  details.card summary {
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    list-style-position: inside;
+    user-select: none;
+  }
+  details.card[open] summary { margin-bottom: 12px; }
+  .actions {
+    position: sticky;
+    bottom: 0;
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 10px 0;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+  button {
+    padding: 7px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--btn);
+    color: var(--fg);
+    cursor: pointer;
+    font: inherit;
+    font-weight: 500;
+  }
+  button:hover { border-color: rgba(10, 132, 255, 0.5); }
+  button.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    font-weight: 600;
+  }
+  button.primary:hover { background: var(--accent-hover); }
+  button:disabled { opacity: 0.5; cursor: default; }
+  #status { font-size: 12px; }
+  #status.ok { color: var(--ok); }
+  #status.err { color: var(--err); }
+  .foot-links { margin-left: auto; display: flex; gap: 12px; }
+  .foot-links a { font-size: 12px; color: var(--fg2); text-decoration: none; }
+  .foot-links a:hover { color: var(--accent); }
+  @media (max-width: 520px) {
+    .row { grid-template-columns: 1fr; gap: 4px; }
+    .hint { padding-left: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div>
+      <h1 data-i18n="title">极简双语翻译</h1>
+      <div class="sub" data-i18n="sub">自定义 LLM 端点 · 按需双语翻译</div>
+    </div>
+    <select id="uiLang" class="lang" aria-label="Language">
+      <option value="zh-CN">简体中文</option>
+      <option value="en">English</option>
+      <option value="ja">日本語</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <h2 data-i18n="connTitle">连接</h2>
+    <div class="row">
+      <label for="provider" data-i18n="provider">接口协议</label>
+      <select id="provider">
+        <option value="openai" data-i18n="providerOpenai">OpenAI 兼容（Responses / Chat Completions）</option>
+        <option value="anthropic" data-i18n="providerAnthropic">Anthropic（/v1/messages）</option>
+      </select>
+    </div>
+    <div class="row">
+      <label for="endpoint" data-i18n="endpoint">API 端点</label>
+      <input id="endpoint" type="text" placeholder="https://api.openai.com/v1/responses">
+    </div>
+    <div class="hint" data-i18n="endpointHint">支持完整地址（/responses、/chat/completions）或基础地址（自动补全）。</div>
+    <div class="row">
+      <label for="apiKey" data-i18n="apiKey">API Key</label>
+      <div class="inline-group">
+        <input id="apiKey" type="password" placeholder="sk-...">
+        <button id="toggleKey" type="button" data-i18n="showKey">显示</button>
+      </div>
+    </div>
+    <div class="row">
+      <label for="model" data-i18n="model">模型名称</label>
+      <div class="inline-group">
+        <input id="model" type="text" list="modelList" placeholder="gpt-5.6-luna">
+        <datalist id="modelList"></datalist>
+        <button id="fetchModels" type="button" data-i18n="fetchModels">获取模型</button>
+      </div>
+    </div>
+    <div class="hint" id="modelHint" data-i18n="modelHint">可从端点拉取模型列表，或直接手动填写。</div>
+  </div>
+
+  <div class="card">
+    <h2 data-i18n="behaviorTitle">翻译</h2>
+    <div class="row">
+      <label for="targetLang" data-i18n="targetLang">目标语言</label>
+      <select id="targetLang">
+        <option value="zh-CN">简体中文</option>
+        <option value="zh-TW">繁體中文</option>
+        <option value="en">English</option>
+        <option value="ja">日本語</option>
+        <option value="ko">한국어</option>
+        <option value="fr">Français</option>
+        <option value="de">Deutsch</option>
+        <option value="es">Español</option>
+        <option value="ru">Русский</option>
+        <option value="pt">Português</option>
+        <option value="it">Italiano</option>
+        <option value="ar">العربية</option>
+      </select>
+    </div>
+    <div class="row check">
+      <label><input id="lazyTranslate" type="checkbox" checked><span data-i18n="lazyLabel">仅翻译可视区域附近（滚动时继续，节省 Token）</span></label>
+    </div>
+    <div class="row check">
+      <label><input id="showFab" type="checkbox" checked><span data-i18n="showFabLabel">显示页面悬浮球</span></label>
+    </div>
+  </div>
+
+  <details class="card">
+    <summary data-i18n="advancedTitle">高级设置</summary>
+    <div class="row">
+      <label for="thinkingLevel" data-i18n="thinkingLevel">Thinking 强度</label>
+      <select id="thinkingLevel">
+        <option value="off" data-i18n="thinkingOff">关闭（不传 reasoning 参数）</option>
+        <option value="low" data-i18n="thinkingLow">low（默认）</option>
+        <option value="medium">medium</option>
+        <option value="high">high</option>
+      </select>
+    </div>
+    <div class="hint" data-i18n="thinkingHint">翻译任务用 low 或关闭即可。</div>
+    <div class="row">
+      <label for="batchSize" data-i18n="batchSize">每批文本数</label>
+      <input id="batchSize" type="number" min="1" max="40" value="24">
+    </div>
+    <div class="row">
+      <label for="concurrency" data-i18n="concurrency">并发请求数</label>
+      <input id="concurrency" type="number" min="1" max="16" value="8">
+    </div>
+    <div class="hint" data-i18n="concurrencyHint">范围 1–16，过高可能触发接口限流。</div>
+    <div class="row" style="align-items: start;">
+      <label for="systemPrompt" data-i18n="systemPrompt">系统提示词</label>
+      <div>
+        <div class="prompt-head">
+          <span style="font-size:11px;color:var(--fg2);" data-i18n="systemPromptHint">{{to}} 会替换为目标语言名，留空使用内置规则。</span>
+          <button id="fillDefaultPrompt" type="button" data-i18n="fillDefault">填入内置提示词</button>
+        </div>
+        <textarea id="systemPrompt" placeholder="留空使用内置提示词"></textarea>
+      </div>
+    </div>
+    <div class="row" style="align-items: start;">
+      <label for="extraPrompt" data-i18n="extraPrompt">附加提示词</label>
+      <textarea id="extraPrompt" placeholder=""></textarea>
+    </div>
+  </details>
+
+  <div class="actions">
+    <button id="save" class="primary" data-i18n="save">保存设置</button>
+    <button id="test" data-i18n="test">测试连接</button>
+    <span id="status"></span>
+    <span class="foot-links">
+      <a id="feedbackLink" href="https://github.com/dingguanglei/mini-translate/issues/new/choose" target="_blank" rel="noopener noreferrer" data-i18n="feedback">反馈问题</a>
+      <a id="supportLink" href="https://github.com/dingguanglei/mini-translate#support" target="_blank" rel="noopener noreferrer" data-i18n="support">❤ 支持作者</a>
+    </span>
+  </div>
+</div>
+<script src="options.js"></script>
+</body>
+</html>

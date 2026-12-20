@@ -1,0 +1,55 @@
+name: 翻译问题 / Translation issue
+description: 译文不准确、不该翻译的被翻译、排版错乱等
+labels: ["translation"]
+body:
+  - type: markdown
+    attributes:
+      value: "请勿粘贴 API Key；你填写的页面内容会公开显示。"
+  - type: input
+    id: url
+    attributes:
+      label: 页面 URL
+      placeholder: https://example.com/...
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 问题类型
+      options:
+        - 译文不准确
+        - 不该翻译的内容被翻译了
+        - 该翻译的内容没有翻译
+        - 译文位置或排版错乱
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: 原文
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际译文
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望译文
+  - type: input
+    id: model
+    attributes:
+      label: 协议与模型
+      placeholder: 例如 OpenAI Responses · gpt-5.6-luna
+  - type: input
+    id: browser
+    attributes:
+      label: 浏览器与版本
+      placeholder: 例如 Chrome 131 / macOS
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: 截图
+      description: 可直接粘贴或拖拽截图（请先遮挡隐私信息与 API Key）

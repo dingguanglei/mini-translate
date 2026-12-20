@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mini Translate E2E Fixture</title>
+<link rel="icon" href="data:,">
+<style>
+  body { font-family: -apple-system, sans-serif; font-size: 15px; line-height: 1.6; max-width: 780px; margin: 0 auto; padding: 16px; }
+  nav { display: flex; gap: 16px; padding: 8px 0; border-bottom: 1px solid #ddd; margin-bottom: 16px; }
+  .tiny { font-size: 9px; color: #888; }
+</style>
+</head>
+<body>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#docs">Documentation</a>
+    <a href="#about">About Us</a>
+  </nav>
+  <pre><code>const x = 1; // comment should never be translated</code></pre>
+  <div class="tiny">tiny label text here</div>
+  <iframe id="subframe" src="/frame.html" width="600" height="300"></iframe>
+  <main id="content"></main>
+  <script>
+    const main = document.getElementById('content');
+    for (let i = 1; i <= 300; i++) {
+      const p = document.createElement('p');
+      p.id = 'p-' + i;
+      p.textContent = `Paragraph ${i}: The quick brown fox jumps over the lazy dog near the quiet riverbank today.`;
+      main.appendChild(p);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+{
+  "extName": {
+    "message": "极简双语翻译",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "网页双语对照翻译与划词翻译，使用你自己的 LLM 端点（兼容 OpenAI / Anthropic），轻量、按需加载。",
+    "description": "Extension short description (<= 132 chars)"
+  },
+  "cmdToggle": {
+    "message": "翻译 / 还原当前页面",
+    "description": "Keyboard shortcut description"
+  },
+  "menuTranslateSelection": {
+    "message": "翻译所选文本（极简双语翻译）",
+    "description": "Context menu item title"
+  },
+  "fabTranslate": {
+    "message": "翻译当前页面",
+    "description": "FAB tooltip when idle"
+  },
+  "fabRestore": {
+    "message": "还原原文",
+    "description": "FAB tooltip when translated"
+  },
+  "fabTranslating": {
+    "message": "翻译中…",
+    "description": "FAB tooltip when translating"
+  },
+  "fabExpand": {
+    "message": "点击展开",
+    "description": "FAB tooltip when collapsed"
+  },
+  "fabSettings": {
+    "message": "打开设置",
+    "description": "FAB gear button tooltip"
+  },
+  "fabCollapse": {
+    "message": "收起到边缘",
+    "description": "FAB collapse button tooltip"
+  },
+  "toastNoKey": {
+    "message": "请先在扩展设置中配置 API Key",
+    "description": "Toast when API key is missing"
+  },
+  "toastNoText": {
+    "message": "没有找到可翻译的文本",
+    "description": "Toast when no text blocks found"
+  },
+  "toastFailed": {
+    "message": "翻译失败：",
+    "description": "Prefix for fatal translation error toast"
+  },
+  "toastPartial": {
+    "message": "部分内容翻译失败：",
+    "description": "Prefix for partial translation error toast"
+  },
+  "toastReloaded": {
+    "message": "扩展已更新，请刷新页面后重试",
+    "description": "Toast when extension context is invalidated"
+  },
+  "toastConfigFailed": {
+    "message": "读取配置失败",
+    "description": "Toast when config cannot be read"
+  },
+  "bubbleTitle": {
+    "message": "极简翻译",
+    "description": "Selection bubble header title"
+  },
+  "bubbleCopy": {
+    "message": "复制",
+    "description": "Copy translation button"
+  },
+  "bubbleCopied": {
+    "message": "已复制",
+    "description": "Copy button feedback"
+  },
+  "bubbleLoading": {
+    "message": "翻译中…",
+    "description": "Selection bubble loading text"
+  },
+  "bubbleClose": {
+    "message": "关闭",
+    "description": "Close button aria label"
+  }
+}

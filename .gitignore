@@ -1,0 +1,6 @@
+dist/
+.DS_Store
+tests/.profile/
+tests/*.log
+__pycache__/
+store/assets/*.log
